@@ -2,7 +2,7 @@ import {isXmlElementNode, isXmlTextNode, XmlNode} from 'simple_xml';
 
 const fragmentaryStringPattern = /^([-x ]|\(-\))*$/;
 
-function isFragmentaryString(s: string): boolean {
+export function isFragmentaryString(s: string): boolean {
   return fragmentaryStringPattern.test(s);
 }
 
