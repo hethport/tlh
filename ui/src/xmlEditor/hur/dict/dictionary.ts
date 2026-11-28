@@ -1,10 +1,10 @@
 import { XmlElementNode } from 'simple_xml';
 import { getText, getMrps } from '../common/xmlUtilities';
 import { makeBoundTranscription } from '../transduction/transcribe';
-import { makeStandardAnalyses } from '../transduction/standardAnalysis';
 import { saveGloss } from '../translations/glossUpdater';
-import { MorphologicalAnalysis, readMorphologicalAnalysis }
-  from '../../../model/morphologicalAnalysis';
+import { MorphologicalAnalysis, readMorphologicalAnalysis,
+  writeMorphAnalysisValue
+} from '../../../model/morphologicalAnalysis';
 import { convertDictionary } from '../common/utility';
 import { isValid, normalize, isValidFor } from './morphologicalAnalysisValidator';
 import { Segmenter, createSegmenter } from '../segmentation/segmenter';
@@ -186,7 +186,7 @@ export function annotateHurrianWord(node: XmlElementNode, lookupConfig: LookupCo
       let results: MorphologicalAnalysis[];
       if (isUnclear) {
         results = [
-          generateFragmentaryWordAnalysis(transcription)
+          generateFragmentaryWordAnalysis(transcription, true)
         ];
       } else {
         results = segmenter.segment(
@@ -196,14 +196,9 @@ export function annotateHurrianWord(node: XmlElementNode, lookupConfig: LookupCo
       if (results.length > 0) {
         writeMorphologicalAnalysesToNode(results, node);
       } else {
-        const analyses: MorphologicalAnalysis[] = makeStandardAnalyses(transcription)
-          .filter(ma => !isOnTheStopListFor(ma, transcription));
-        if (analyses.length > 0) {
-          writeMorphologicalAnalysesToNode(analyses, node);
-        }
-        else {
-          node.attributes.mrp1 = transcription + '@@@@';
-        }
+        node.attributes.mrp1 = writeMorphAnalysisValue(
+          generateFragmentaryWordAnalysis(transcription, false)
+        );
       }
     }
   }

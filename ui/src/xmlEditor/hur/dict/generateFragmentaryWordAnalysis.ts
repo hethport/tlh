@@ -9,7 +9,7 @@ const finalFragmentarySignsPattern = /(-?x)+$/;
 const initialFragmentarySignsAfterBracketPatttern = /(?<=^\])-?(x-?)+/;
 const finalFragmentarySignsBeforeBracketPatttern = /(-?x)+-?(?=\[$)/;
 
-function generateFragmentaryWordSegmentation(transcription: string): string {
+export function generateFragmentaryWordSegmentation(transcription: string): string {
   return transcription
     .replace(initialFragmentarySignsPattern, closingBracket)
     .replace(finalFragmentarySignsPattern, openingBracket)
@@ -17,11 +17,11 @@ function generateFragmentaryWordSegmentation(transcription: string): string {
     .replace(finalFragmentarySignsBeforeBracketPatttern, '');
 }
 
-export function generateFragmentaryWordAnalysis(transcription: string): SingleMorphologicalAnalysisWithoutEnclitics {
+export function generateFragmentaryWordAnalysis(transcription: string, setUnknownMeaning: boolean): SingleMorphologicalAnalysisWithoutEnclitics {
   const ma: SingleMorphologicalAnalysisWithoutEnclitics = {
     number: 1,
     referenceWord: generateFragmentaryWordSegmentation(transcription),
-    translation: unknownMeaningSymbol,
+    translation: setUnknownMeaning ? unknownMeaningSymbol : '',
     analysis: fragmentaryWordMorphTag,
     paradigmClass: unclearPartOfSpeechSymbol,
     determinative: '',
