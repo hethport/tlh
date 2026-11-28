@@ -28,7 +28,7 @@ import { getNegatedFrequencyDifference } from '../concordance/concordance';
 import { shouldBeAnnotated } from './shouldBeAnnotated';
 import { GlossMap, getGlossMap } from '../autoglossing/getGlossMap';
 import { generateFragmentaryWordAnalysis } from './generateFragmentaryWordAnalysis';
-import { isFragmentaryString } from '../colourMarking/containsPreservedSign';
+import { isFragmentaryString } from '../common/fragments';
 
 export type Dictionary = Map<string, Set<string>>;
 
