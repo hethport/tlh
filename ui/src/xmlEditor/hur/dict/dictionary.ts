@@ -29,6 +29,7 @@ import { shouldBeAnnotated } from './shouldBeAnnotated';
 import { GlossMap, getGlossMap } from '../autoglossing/getGlossMap';
 import { generateFragmentaryWordAnalysis } from './generateFragmentaryWordAnalysis';
 import { isFragmentaryString } from '../common/fragments';
+import { removePrefix } from '../common/auxiliary';
 
 export type Dictionary = Map<string, Set<string>>;
 
@@ -37,6 +38,16 @@ export type ModifyDictionary = (dictionary: Dictionary) => Dictionary;
 export type SetDictionary = (modifyDictionary: ModifyDictionary) => void;
 
 export type DictionaryObject = { [key: string]: string[] };
+
+const akkadianPrepositions = [
+  'A-NA'
+];
+function removeAkkadianPrepositions(transcription: string): string {
+  for (const preposition of akkadianPrepositions) {
+    transcription = removePrefix(preposition + ' ', transcription);
+  }
+  return transcription;
+}
 
 let segmenter: Segmenter = new Segmenter();
 let segmenterInfo: SegmenterInfo = new SegmenterInfo(segmenter);
@@ -167,7 +178,13 @@ export function annotateHurrianWord(node: XmlElementNode, lookupConfig: LookupCo
   }
   const simplifiedTranscription = simplifyTranscription(transcription, lookupConfig);
 
-  const possibilities: Set<string> | undefined = lookup(simplifiedDictionary, simplifiedTranscription);
+  let possibilities: Set<string> | undefined = lookup(simplifiedDictionary, simplifiedTranscription);
+  if (possibilities === undefined) {
+    possibilities = lookup(
+      simplifiedDictionary,
+      removeAkkadianPrepositions(simplifiedTranscription)
+    );
+  }
   const isUnclear = !shouldBeAnnotated(transcription);
   if (!isUnclear && possibilities !== undefined) {
     if (node.attributes.firstAnalysisIsPlaceholder === 'true') {
