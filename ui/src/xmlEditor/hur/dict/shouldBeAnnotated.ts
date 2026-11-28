@@ -1,4 +1,4 @@
-const finalOpeningBracketWithOneOptionalLetter = /(?<!\(-\))\[\p{Ll}?$/u;
+const finalOpeningBracketWithOneOptionalLetter = /\[\p{Ll}?$/u;
 const fragmentWithClosingBracket = /^\p{Ll}\]\p{Ll}$/u;
 const shortFragmentInitialClosingBracket = /^\]\p{Ll}{1,3}$/u;
 
