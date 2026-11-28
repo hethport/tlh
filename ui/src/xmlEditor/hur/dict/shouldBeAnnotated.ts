@@ -1,6 +1,6 @@
 const finalOpeningBracketWithOneOptionalLetter = /\[\p{Ll}?$/u;
 const fragmentWithClosingBracket = /^\p{Ll}\]\p{Ll}$/u;
-const shortFragmentInitialClosingBracket = /^\]-?(x-)*\p{Ll}{1,3}$/u;
+const shortFragmentInitialClosingBracket = /^\]-?(x-)*(\p{Ll}(\[|\(-\))?){1,3}$/u;
 const formWithBrokenEnd = /(-?x)+-?\[?$/u;
 
 function endsWithOpeningBracketWithOneOptionalLetter(form: string): boolean {
