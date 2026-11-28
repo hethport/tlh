@@ -168,7 +168,8 @@ export function annotateHurrianWord(node: XmlElementNode, lookupConfig: LookupCo
   const simplifiedTranscription = simplifyTranscription(transcription, lookupConfig);
 
   const possibilities: Set<string> | undefined = lookup(simplifiedDictionary, simplifiedTranscription);
-  if (possibilities !== undefined) {
+  const isUnclear = !shouldBeAnnotated(transcription);
+  if (!isUnclear && possibilities !== undefined) {
     if (node.attributes.firstAnalysisIsPlaceholder === 'true') {
       delete node.attributes.firstAnalysisIsPlaceholder;
     }
@@ -183,7 +184,7 @@ export function annotateHurrianWord(node: XmlElementNode, lookupConfig: LookupCo
     const mrps: Map<string, string> = getMrps(node);
     if (mrps.size === 0) {
       let results: MorphologicalAnalysis[];
-      if (!shouldBeAnnotated(transcription)) {
+      if (isUnclear) {
         results = [
           generateFragmentaryWordAnalysis(transcription)
         ];
