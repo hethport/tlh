@@ -1,3 +1,5 @@
+import { generateFragmentaryWordSegmentation } from './generateFragmentaryWordAnalysis';
+
 const finalOpeningBracketWithOneOptionalLetter = /\[\p{Ll}?$/u;
 const fragmentWithClosingBracket = /^\p{Ll}\]\p{Ll}$/u;
 const shortFragmentInitialClosingBracket = /^\]-?(x-)*(\p{Ll}(\[|\(-\))?){1,3}$/u;
@@ -16,6 +18,7 @@ function isShortFragmentWithInitialClosingBracket(form: string): boolean {
 }
 
 export function shouldBeAnnotated(word: string): boolean {
+  word = generateFragmentaryWordSegmentation(word);
   if (endsWithOpeningBracketWithOneOptionalLetter(word)) {
     return false;
   }
