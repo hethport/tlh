@@ -1,6 +1,7 @@
 const finalOpeningBracketWithOneOptionalLetter = /\[\p{Ll}?$/u;
 const fragmentWithClosingBracket = /^\p{Ll}\]\p{Ll}$/u;
 const shortFragmentInitialClosingBracket = /^\]-?(x-)*\p{Ll}{1,3}$/u;
+const formWithBrokenEnd = /(-?x)+-?\[?$/u;
 
 function endsWithOpeningBracketWithOneOptionalLetter(form: string): boolean {
   return finalOpeningBracketWithOneOptionalLetter.test(form);
@@ -22,6 +23,9 @@ export function shouldBeAnnotated(word: string): boolean {
     return false;
   }
   if (isShortFragmentWithInitialClosingBracket(word)) {
+    return false;
+  }
+  if (formWithBrokenEnd.test(word)) {
     return false;
   }
   return true;
