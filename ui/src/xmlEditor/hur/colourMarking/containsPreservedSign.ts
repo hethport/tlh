@@ -1,7 +1,7 @@
 import {isXmlElementNode, isXmlTextNode, XmlNode} from 'simple_xml';
 
 const determinativeTagName = 'd';
-const fragmentaryStringPattern = /^([-x …𒉽]|\(-\))*$/u;
+const fragmentaryStringPattern = /^([-x …𒉽𒀹〈〉]|\(-\))*$/u;
 
 function isFragmentaryString(s: string): boolean {
   return fragmentaryStringPattern.test(s);

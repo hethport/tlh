@@ -28,8 +28,8 @@ import { getNegatedFrequencyDifference } from '../concordance/concordance';
 import { shouldBeAnnotated } from './shouldBeAnnotated';
 import { GlossMap, getGlossMap } from '../autoglossing/getGlossMap';
 import { generateFragmentaryWordAnalysis } from './generateFragmentaryWordAnalysis';
-import { isFragmentaryString } from '../common/fragments';
 import { removePrefix } from '../common/auxiliary';
+import { containsPreservedSign } from '../colourMarking/containsPreservedSign';
 
 export type Dictionary = Map<string, Set<string>>;
 
@@ -173,7 +173,7 @@ export function annotateHurrianWord(node: XmlElementNode, lookupConfig: LookupCo
   if (node.attributes.mrp0sel === 'HURR') {
     node.attributes.mrp0sel = '';
   }
-  if (isFragmentaryString(transcription)) {
+  if (!containsPreservedSign(node)) {
     return;
   }
   const simplifiedTranscription = simplifyTranscription(transcription, lookupConfig);
