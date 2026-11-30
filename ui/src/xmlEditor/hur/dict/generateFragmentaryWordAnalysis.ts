@@ -2,6 +2,7 @@ import { SingleMorphologicalAnalysisWithoutEnclitics } from '../../../model/morp
 import { openingBracket, closingBracket,
   unknownMeaningSymbol, unclearPartOfSpeechSymbol
 } from '../common/symbols';
+import { removeMacron } from '../common/utils';
 
 const fragmentaryWordMorphTag = '';
 const initialFragmentarySignsPattern = /^(x-?)+/;
@@ -10,6 +11,7 @@ const initialFragmentarySignsAfterBracketPatttern = /(?<=^\])-?(x-?)+/;
 const finalFragmentarySignsBeforeBracketPatttern = /(-?x)+-?(?=\[$)/;
 
 export function generateFragmentaryWordSegmentation(transcription: string): string {
+  transcription = removeMacron(transcription);
   return transcription
     .replace(initialFragmentarySignsPattern, closingBracket)
     .replace(finalFragmentarySignsPattern, openingBracket)
