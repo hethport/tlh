@@ -11,7 +11,7 @@ import { removeBrackets } from '../common/brackets';
 import { generateSurfaceAllomorphs } from './allomorphGeneration';
 
 const maximalDeletionCount = 1;
-const minimalFrequency = 1;
+const minimalFrequency = 0;
 const sep = '@';
 
 export class Stem {
