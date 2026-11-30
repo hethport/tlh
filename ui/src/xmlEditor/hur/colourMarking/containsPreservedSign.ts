@@ -1,6 +1,7 @@
 import {isXmlElementNode, isXmlTextNode, XmlNode} from 'simple_xml';
 
-const fragmentaryStringPattern = /^([-x …]|\(-\))*$/;
+const determinativeTagName = 'd';
+const fragmentaryStringPattern = /^([-x …𒉽]|\(-\))*$/u;
 
 function isFragmentaryString(s: string): boolean {
   return fragmentaryStringPattern.test(s);
@@ -8,6 +9,12 @@ function isFragmentaryString(s: string): boolean {
 
 export function containsPreservedSign(node: XmlNode): boolean {
   if (isXmlElementNode(node)) {
+    if (node.tagName === determinativeTagName) {
+      return false;
+    }
+    if (node.tagName === 'c' && node.attributes['type'] === 'sign') {
+      return false;
+    }
     return node.children.some(containsPreservedSign);
   } else if (isXmlTextNode(node)) {
     return !isFragmentaryString(node.textContent);
