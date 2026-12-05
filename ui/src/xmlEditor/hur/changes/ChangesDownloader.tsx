@@ -5,6 +5,8 @@ import { downloadEnglishTranslations } from '../translations/files/englishTransl
 import { downloadReferences } from '../references/files/referencesFileManager';
 import { blueButtonClasses } from '../../../defaultDesign';
 
+const additionalFileDownloadQuestion = 'Export English translations, references, and stem numbers?';
+
 export function ChangesDownloader() {
   
   const {t} = useTranslation('common');
@@ -14,12 +16,12 @@ export function ChangesDownloader() {
       type="button"
       className={blueButtonClasses}
       onClick={() => {
-        alert('Ch');
         downloadChanges();
-        alert('N');
-        downloadNumericIDs();
-        downloadEnglishTranslations();
-        downloadReferences();
+        if (confirm(additionalFileDownloadQuestion)) {
+          downloadEnglishTranslations();
+          downloadReferences();
+          downloadNumericIDs();
+        }
       }}>
       {t('exportChanges')}
     </button>
